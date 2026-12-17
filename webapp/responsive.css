@@ -1,0 +1,235 @@
+/*
+ * Vokatra.mg — adaptation aux écrans desktop et tablette (≥ 768 px).
+ * Le téléphone n'est pas pris en charge pour l'instant.
+ *
+ * Entre 768 et 1365 px, responsive.js applique un zoom proportionnel afin de
+ * conserver la maquette 1366 px. Au-delà de 1366 px, la page est centrée.
+ */
+
+/* Remise à zéro des marges de page : les feuilles de style d'origine
+   utilisaient des marges négatives qui provoquaient un léger débordement
+   horizontal une fois le zoom appliqué. */
+html,
+body {
+    margin: 0 !important;
+    padding: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.icon-button,
+.logout-button,
+.menu-link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.menu-link-button {
+    color: #F0F0F0;
+}
+
+.menu-logout-form {
+    margin: 0;
+}
+
+.flash {
+    width: 1164px;
+    margin: 24px auto 0;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.flash.error {
+    background: #FDE8E4;
+    color: #9B1C1C;
+    border: 1px solid #F5B8AE;
+}
+
+.empty-cart {
+    color: #FCFCFC;
+    font-size: 22px;
+    text-align: center;
+    padding: 30px 0;
+}
+
+.orders-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #F58348;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.orders-link-inline {
+    color: #B54D18;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.tag-text {
+    color: #F58348;
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: underline;
+    align-self: center;
+}
+
+.back-link {
+    color: #545454;
+    font-size: 14px;
+    text-decoration: underline;
+    margin-top: 4px;
+}
+
+#pay-note {
+    font-size: 13px;
+    color: #6B6B6B;
+    margin: 0 0 12px;
+    text-align: center;
+}
+
+#order-error {
+    background: #FDE8E4;
+    color: #9B1C1C;
+    border: 1px solid #F5B8AE;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    max-width: 380px;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+#pay-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333333;
+    text-align: center;
+    margin: 4px 0 0;
+}
+
+.pay-options {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 6px;
+}
+
+.pay-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.pay-option input[type="radio"] {
+    accent-color: #F58348;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* La règle responsive existante décale les logos de paiement : on la neutralise
+   lorsque le choix est présenté dans un label. */
+.pay-option #om,
+.pay-option #mv {
+    margin-left: 0;
+}
+
+/* --- Grands écrans : centrage de la maquette 1366 px ---------------------- */
+@media (min-width: 1367px) {
+    html {
+        background: #171419;
+    }
+
+    body {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        background: #171419;
+    }
+
+    .container {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .navBar {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+    }
+
+    .hero_section,
+    .search_section,
+    .facts,
+    .second_section,
+    .product_section {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+    }
+
+    .footer {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        margin-top: 0;
+    }
+
+    .conn {
+        left: 50% !important;
+        transform: translateX(-50%);
+    }
+
+    .profile-info {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    #pop_up { left: 50% !important; transform: translateX(-50%); }
+
+#lo {
+        left: 50%;
+        margin-left: -304px;
+    }
+
+    .kart-list,
+    .validate,
+    .total_price,
+    .title-list {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .result-name {
+        width: 1165px;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    .order-page {
+        width: 1164px;
+    }
+}
+
+/* --- Petits ajustements tablette (le zoom JS conserve les proportions) ----- */
+@media (max-width: 1000px) {
+    .order-meta,
+    .order-card-head {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
